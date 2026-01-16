@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Доступ по подписке</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .lock-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .telegram-icon {
+            color: #0088cc;
+            font-size: 48px;
+            margin: 20px 0;
+        }
+
+        .channel-link {
+            display: inline-block;
+            background: #0088cc;
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 18px;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        .channel-link:hover {
+            background: #0077b5;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,136,204,0.3);
+        }
+
+        .check-button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .check-button:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76,175,80,0.3);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .content {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .warning {
+            background: #fff3cd;
+            color: #856404;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .telegram-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #0088cc;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .telegram-button:hover {
+            background: #0077b5;
+            transform: translateY(-2px);
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 25px 0;
+            border: 1px solid #c3e6cb;
+            font-size: 18px;
+            line-height: 1.5;
+        }
+
+        .gift-icon {
+            font-size: 60px;
+            margin: 20px 0;
+            color: #FFD700;
+            animation: pulse 2s infinite;
+        }
+
+        .fribet-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 25px 0;
+            border-left: 5px solid #FFD700;
+        }
+
+        .fribet-info h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 22px;
+        }
+
+        .fribet-info p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .timer {
+            font-size: 24px;
+            font-weight: bold;
+            color: #dc3545;
+            margin: 15px 0;
+            padding: 10px;
+            background: #f8d7da;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .success-message {
+                font-size: 16px;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="accessContainer">
+        <div class="lock-icon">🔒</div>
+        <h1>Требуется подписка</h1>
+        <p style="color: #666; line-height: 1.6; margin-bottom: 30px;">
+            Для доступа к эксклюзивному контенту необходимо подписаться на наш Telegram канал
+        </p>
+        
+        <div class="telegram-icon">✈️</div>
+        
+        <a href="https://t.me/FreeBetPilot" target="_blank" class="channel-link">
+            📢 Подписаться на @FreeBetPilot
+        </a>
+        
+        <div class="fribet-info">
+            <h3>🎁 Что вас ждет в канале?</h3>
+            <p>• Бесплатные прогнозы на спорт</p>
+            <p>• Эксклюзивные фрибеты</p>
+            <p>• Стратегии ставок</p>
+            <p>• Аналитика матчей</p>
+        </div>
+        
+        <div class="warning">
+            ⚠️ <strong>Важно:</strong> После подписки вернитесь на эту страницу и нажмите кнопку "Я подписался"
+        </div>
+        
+        <button class="check-button" onclick="checkSubscription()">
+            ✅ Я подписался, проверить
+        </button>
+        
+        <div style="margin-top: 30px;">
+            <p style="color: #777; font-size: 14px; margin-bottom: 15px;">
+                Быстрый доступ к каналу:
+            </p>
+            <a href="tg://resolve?domain=FreeBetPilot" class="telegram-button">
+                <span>📱 Открыть в приложении</span>
+            </a>
+            <a href="https://t.me/FreeBetPilot" target="_blank" class="telegram-button" style="background: #333;">
+                <span>🌐 Открыть в браузере</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="container hidden" id="contentContainer">
+        <div class="gift-icon">🎁</div>
+        <h1 style="color: #4CAF50;">🎉 Спасибо за подписку!</h1>
+        
+        <div class="success-message">
+            <strong>Спасибо за подписку на канал! Скоро там будет фрибет!</strong>
+            <br><br>
+            🔥 Не пропустите эксклюзивное предложение!
+        </div>
+        
+        <div class="fribet-info">
+            <h3>🎯 Что такое фрибет?</h3>
+            <p>Фрибет — это бесплатная ставка, которую вы можете использовать для игры без риска собственных средств!</p>
+            <p style="margin-top: 10px; color: #155724; font-weight: bold;">
+                Следите за каналом — анонс фрибета будет совсем скоро!
+            </p>
+        </div>
+        
+        <div class="timer" id="timer">
+            Следите за обновлениями в канале!
+        </div>
+        
+        <div class="content">
+            <h2 style="color: #333; margin-bottom: 15px;">📊 Ваш эксклюзивный контент</h2>
+            <p style="color: #666; line-height: 1.6; margin-bottom: 20px;">
+                Теперь у вас есть доступ ко всем нашим материалам:
+            </p>
+            
+            <div style="text-align: left; max-width: 400px; margin: 0 auto;">
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin: 10px 0;">
+                    📈 <strong>Аналитика матчей</strong>
+                </div>
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin: 10px 0;">
+                    ⚽ <strong>Прогнозы на спорт</strong>
+                </div>
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin: 10px 0;">
+                    🎯 <strong>Стратегии ставок</strong>
+                </div>
+            </div>
+        </div>
+        
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee;">
+            <a href="https://t.me/FreeBetPilot" target="_blank" class="channel-link" style="background: #0088cc; padding: 12px 25px; font-size: 16px;">
+                🔗 Перейти в канал
+            </a>
+        </div>
+        
+        <button class="check-button" onclick="resetAccess()" style="background: #ff6b6b; margin-top: 20px;">
+            🔄 Выйти
+        </button>
+    </div>
+
+    <script>
+        // Проверяем, была ли уже предоставлена подписка
+        document.addEventListener('DOMContentLoaded', function() {
+            const hasAccess = localStorage.getItem('telegramSubscription');
+            if (hasAccess === 'true') {
+                showContent();
+            }
+        });
+
+        function checkSubscription() {
+            // В реальном случае здесь должна быть интеграция с Telegram Bot API
+            // для проверки подписки пользователя
+            
+            // Симуляция проверки (замените на реальную проверку)
+            const isSubscribed = confirm("🔍 Проверка подписки\n\nВ реальном приложении здесь будет происходить автоматическая проверка подписки через Telegram Bot API.\n\nДля демонстрации нажмите:\n✅ 'OK' - если подписались на канал\n❌ 'Отмена' - если еще не подписались");
+            
+            if (isSubscribed) {
+                // Сохраняем статус подписки
+                localStorage.setItem('telegramSubscription', 'true');
+                showContent();
+                
+                // Показываем уведомление о успешной подписке
+                alert("✅ Отлично! Вы успешно подписались на канал!\n\nСледите за @FreeBetPilot — скоро там появится фрибет!");
+                
+                // Можно добавить отправку данных на сервер
+                // fetch('/api/verify-subscription', { method: 'POST' });
+            } else {
+                alert("❌ Подписка не найдена!\n\nПожалуйста, подпишитесь на канал @FreeBetPilot и попробуйте снова.");
+                // Открываем ссылку на канал
+                window.open('https://t.me/FreeBetPilot', '_blank');
+            }
+        }
+
+        function showContent() {
+            document.getElementById('accessContainer').classList.add('hidden');
+            document.getElementById('contentContainer').classList.remove('hidden');
+            
+            // Запускаем таймер для атмосферы
+            startTimer();
+        }
+
+        function startTimer() {
+            const timerElement = document.getElementById('timer');
+            let seconds = 0;
+            
+            const timer = setInterval(() => {
+                seconds++;
+                const hours = Math.floor(seconds / 3600);
+                const minutes = Math.floor((seconds % 3600) / 60);
+                const secs = seconds % 60;
+                
+                timerElement.textContent = `⏰ Вы с нами уже: ${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        function resetAccess() {
+            if (confirm("Вы действительно хотите выйти?\n\nДля повторного доска потребуется снова подписаться на канал.")) {
+                localStorage.removeItem('telegramSubscription');
+                document.getElementById('accessContainer').classList.remove('hidden');
+                document.getElementById('contentContainer').classList.add('hidden');
+            }
+        }
+
+        // Открытие в Telegram если приложение установлено
+        document.querySelectorAll('.telegram-button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                if (this.href.includes('tg://')) {
+                    setTimeout(() => {
+                        window.location.href = 'https://t.me/FreeBetPilot';
+                    }, 500);
+                }
+            });
+        });
+
+        // Добавляем анимацию для кнопки проверки
+        const checkButton = document.querySelector('.check-button');
+        if (checkButton) {
+            checkButton.addEventListener('mouseover', function() {
+                this.style.transform = 'translateY(-2px) scale(1.05)';
+            });
+            
+            checkButton.addEventListener('mouseout', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        }
+    </script>
+</body>
+</html>
